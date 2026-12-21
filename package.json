@@ -1,0 +1,29 @@
+{
+  "name": "vision-engine",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "review": "node tests/review.mjs"
+  },
+  "dependencies": {
+    "next": "16",
+    "react": "19",
+    "react-dom": "19",
+    "three": "^0.182.0",
+    "@fontsource-variable/manrope": "5",
+    "@fontsource/ibm-plex-mono": "5"
+  },
+  "devDependencies": {
+    "typescript": "5",
+    "@types/node": "24",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "@types/three": "0.182",
+    "playwright": "1",
+    "@axe-core/playwright": "4",
+    "prettier": "3"
+  }
+}
