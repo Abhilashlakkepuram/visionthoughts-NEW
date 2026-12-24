@@ -25,10 +25,18 @@ export default function Engine() {
         })
         .catch(() => host.current?.setAttribute("data-stage", "fallback"));
     }
-    setup();
+    // Defer past the first paint: building the scene is heavy enough to block
+    // the browser from showing the already-ready server-rendered fallback.
+    let raf1 = 0,
+      raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(setup);
+    });
     mq.addEventListener("change", setup);
     return () => {
       version++;
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
       dispose?.();
       mq.removeEventListener("change", setup);
       document.removeEventListener("keydown", close);

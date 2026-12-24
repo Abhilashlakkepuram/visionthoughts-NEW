@@ -1,7 +1,10 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { Header } from "./Header";
+import { SiteFooter } from "./SiteFooter";
 export function Shell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   useEffect(() => {
     function close(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -46,6 +49,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       {children}
+      {pathname !== "/" && <SiteFooter />}
     </>
   );
 }

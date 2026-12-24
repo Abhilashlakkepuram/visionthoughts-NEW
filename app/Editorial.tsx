@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { services, projects } from "./data";
 import { ContactForm } from "./ContactForm";
+import { serviceIcons } from "./icons";
 import { notFound } from "next/navigation";
 export function Editorial({ kind, slug }: { kind: string; slug?: string }) {
   let title = "",
@@ -318,11 +319,21 @@ export function Editorial({ kind, slug }: { kind: string; slug?: string }) {
             Start a project ↗
           </Link>
         )}
-        <div className="blueprint" aria-hidden="true">
-          {Array.from({ length: 6 }, (_, i) => (
-            <i key={i} />
-          ))}
-        </div>
+        {kind === "service" ? (
+          <svg
+            className="service-mark"
+            viewBox="0 0 256 256"
+            aria-hidden="true"
+          >
+            <path d={serviceIcons[visual]} />
+          </svg>
+        ) : (
+          <div className="blueprint" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, i) => (
+              <i key={i} />
+            ))}
+          </div>
+        )}
         <svg
           className="editorial-line"
           viewBox="0 0 1000 180"

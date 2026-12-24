@@ -1,19 +1,12 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-const drawings = [
-  "M45 72H211V184H45Z M45 96H211 M75 111H181V172H75Z M75 111L181 172 M75 172L181 111",
-  "M91 94L49 131L91 166 M165 94L207 131L165 166 M143 75L112 181",
-  "M53 80H77L98 153H181L198 99H86 M111 177h1 M170 177h1",
-  "M94 53H162Q176 53 176 67V189Q176 203 162 203H94Q80 203 80 189V67Q80 53 94 53 M115 184H141 M116 70H140",
-  "M58 186V148 M102 186V128 M146 186V104 M190 186V76 M58 118L100 95L130 100L193 51 M161 51H193V81",
-  "M59 68H197V111H59Z M59 145H197V188H59Z M79 89H82 M79 166H82 M150 89H177 M150 166H177",
-];
+import { serviceIcons as drawings } from "./icons";
 export function explorer(carrier: T.Group, chassis: T.Group) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(26, 3, 0.1, 100);
   const rig = new T.Group();
   scene.add(rig);
-  const geometry = new RoundedBoxGeometry(2.65, 3.24, 0.22, 3, 0.21);
+  const geometry = new RoundedBoxGeometry(2.2, 3.0, 0.18, 3, 0.18);
   const panels = drawings.map((path, i) => {
     const panel = new T.Group();
     rig.add(panel);
@@ -34,7 +27,7 @@ export function explorer(carrier: T.Group, chassis: T.Group) {
     ctx.stroke(new Path2D(path));
     const map = new T.CanvasTexture(el);
     const icon = new T.Mesh(
-      new T.PlaneGeometry(2.65, 2.65),
+      new T.PlaneGeometry(2.2, 2.55),
       new T.MeshBasicMaterial({ map, transparent: true, depthWrite: false }),
     );
     icon.position.z = 0.121;
@@ -95,16 +88,19 @@ export function explorer(carrier: T.Group, chassis: T.Group) {
       panels.forEach(({ panel, mat, icon, from }, i) => {
         const amount = T.MathUtils.lerp(from, i === selected ? 1 : 0, t);
         panels[i].level = amount;
+        const selectedMix = T.MathUtils.smoothstep(amount, 0.15, 0.85);
         panel.position.set(
-          (i - 2.5) * (1.45 + 0.71 * open) + (i < 3 ? -1.04 : 1.04) * open,
-          amount * 0.46,
-          amount * 1.05 - (i - 2.5) * 0.38,
+          (i - 2.5) * (2.64 + 0.32 * open) + (i < 3 ? -0.24 : 0.24) * open,
+          selectedMix * 0.22,
+          selectedMix * 0.34 - Math.abs(i - selected) * 0.16,
         );
+        panel.scale.setScalar(1 + selectedMix * 0.08);
         panel.rotation.set(0.04, -0.48 + amount * 0.36, -0.09 + amount * 0.09);
         mat.color.copy(pale).lerp(cobalt, amount);
         mat.opacity = 0.76 + 0.24 * amount;
         icon.material.opacity = 0.84 + 0.16 * amount;
       });
+      board.position.z = -0.22 - 0.85 * Math.max(panels[2].level, panels[3].level);
       renderer.render(scene, camera);
       return t < 1;
     },
