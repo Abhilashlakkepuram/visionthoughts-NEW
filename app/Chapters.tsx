@@ -2,24 +2,27 @@
 import { useState, useRef, useEffect } from "react";
 const work = [
   [
-    "Sharadha Collections",
-    "A launch page for a traditional saree collection.",
-    "sharadha-collections",
-    "https://sharadhacollections.com/",
+    "GAL WAR CC",
+    "A landing page introducing a battle royale game to players.",
+    "galwarcc",
+    "https://www.galwarcc.in/",
+    2,
   ],
   [
     "Kiran Interiors",
     "Explore residential and commercial interiors.",
     "kiran-interiors",
     "https://kiraninteriorworks.in/",
+    1,
   ],
   [
-    "GAL WAR CC",
-    "A landing page introducing a battle royale game to players.",
-    "galwarcc",
-    "https://www.galwarcc.in/",
+    "Sharadha Collections",
+    "A launch page for a traditional saree collection.",
+    "sharadha-collections",
+    "https://sharadhacollections.com/",
+    0,
   ],
-];
+] as const;
 export const offerings = [
   ["Web design", "Plan the pages customers need to find their way around."],
   ["Web development", "Custom websites, content management and integrations."],
@@ -88,7 +91,9 @@ export function Chapters() {
     <>
       <section
         id="work"
-        className={"chapter work theme" + current + (reverse ? " reverse" : "")}
+        className={
+          "chapter work theme" + work[current][4] + (reverse ? " reverse" : "")
+        }
         aria-label="Selected work"
         aria-roledescription="carousel"
         onTouchStart={(e) => {
@@ -105,7 +110,7 @@ export function Chapters() {
             change(current - Math.sign(dx), dx > 0);
         }}
       >
-        {work.map(([name, , image, url], i) => (
+        {work.map(([name, , image, url, theme], i) => (
           <div
             key={name}
             className={"stage " + (current === i ? "show" : "")}
@@ -115,7 +120,7 @@ export function Chapters() {
               className="setting"
               loading="lazy"
               alt=""
-              src={"/setting" + i + ".webp"}
+              src={"/setting" + theme + ".webp"}
             />
             <a className="device" tabIndex={current === i ? 0 : -1} href={url}>
               <img
